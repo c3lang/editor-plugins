@@ -15,7 +15,7 @@ It covers a big margin of go-to & search definition actions.
 
 Download [lsp](https://github.com/pragtical/lsp) plugin.
 
-Config example for adding [c3_ls](https://github.com/ManuLinares/c3_ls).
+Config example for adding [c3ls](https://github.com/c3lang/c3ls).
 
 `.config/pragtical/init.lua`
 ```lua
@@ -24,10 +24,10 @@ Config example for adding [c3_ls](https://github.com/ManuLinares/c3_ls).
 local lsp = require "plugins.lsp"
 
 lsp.add_server {
-  name = "c3_ls",
+  name = "c3ls",
   language = "C3",
   file_patterns = { "%.c3$", "%.c3i$" },
-  command = {"c3_ls"},
+  command = {"c3ls"},
   transport = "stdio",
 }
 ```
