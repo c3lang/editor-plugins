@@ -35,8 +35,10 @@ syn match c3Base64 "\v<b64'([\_s]?[A-Za-z0-9+/][\_sA-Za-z0-9+/]+)+(\=|\=\=)?'"
 syn match c3Base64 "\v<b64\"([\_s]?[A-Za-z0-9+/][\_sA-Za-z0-9+/]+)+(\=|\=\=)?\""
 syn match c3Base64 "\v<b64`([\_s]?[A-Za-z0-9+/][\_sA-Za-z0-9+/]+)+(\=|\=\=)?`"
 
+syn match c3Char display "\v'([^'\\]|\\.)*'"
+
 syn match c3String display "\v\"(\\.|[^\\\"])*\""
-syn region c3String start="\v`" end="\v`"
+syn region c3String start=/`/ skip=/``/ end=/`/
 
 syn region c3Comment start="\v/\*"   end="\v\*/" contains=c3Comment,c3Todo
 syn region c3Comment start="\v//"    end="\v$"   contains=c3Todo
@@ -195,6 +197,7 @@ hi def link c3Repeat       Repeat
 hi def link c3Boolean      Boolean
 hi def link c3Null         Boolean
 hi def link c3GlobalConst  Constant
+hi def link c3Char         Character
 hi def link c3String       String
 hi def link c3HexBytes     String
 hi def link c3Base64       String
